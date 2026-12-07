@@ -1,11 +1,36 @@
-<header class="max-w-4xl mx-auto px-6 py-6">
-    <nav class="flex items-center justify-between">
-        <a href="/">Silvio D'Arcangelo</a>
-        <div class="flex gap-6">
-            <a href="#sobre">Sobre</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#contato">Contato</a>
-        </div>
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { useTranslations } from '../i18n/ui';
 
-    </nav>
+const lang = (Astro.currentLocale as 'pt' | 'en') || 'pt';
+const t = useTranslations(lang);
+---
+
+<header class="max-w-8xl mx-auto px-6 py-6">
+  <nav class="flex items-center justify-between">
+    <a href={getRelativeLocaleUrl(lang, '/')} class="text-5xl">Silvio D'Arcangelo</a>
+
+    <div class="flex items-center gap-6">
+      <a href="#sobre">{t('nav.about')}</a>
+      <a href="#projetos">{t('nav.projects')}</a>
+      <a href="#contato">{t('nav.contact')}</a>
+
+      <!-- Seletor de idioma -->
+      <div class="flex items-center gap-2 border-l border-zinc-700 pl-6 text-sm">
+        <a
+          href={getRelativeLocaleUrl('pt', '/')}
+          class={lang === 'pt' ? 'font-bold text-white' : 'text-zinc-400 hover:text-white'}
+        >
+          PT
+        </a>
+        <span class="text-zinc-600">/</span>
+        <a
+          href={getRelativeLocaleUrl('en', '/')}
+          class={lang === 'en' ? 'font-bold text-white' : 'text-zinc-400 hover:text-white'}
+        >
+          EN
+        </a>
+      </div>
+    </div>
+  </nav>
 </header>
