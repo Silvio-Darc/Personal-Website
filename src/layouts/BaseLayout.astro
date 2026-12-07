@@ -1,0 +1,23 @@
+---
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+import {Font} from "astro:assets";
+
+const {pageTitle = "Home Page"} = Astro.props;
+---
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-montserrat" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+    <Header />
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <slot />
+    </main>
+  </body>
+</html>

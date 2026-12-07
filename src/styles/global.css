@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme inline{
+    --font-sans: var(--font-montserrat);
+    --color-accent: #9C07C5;
+}
